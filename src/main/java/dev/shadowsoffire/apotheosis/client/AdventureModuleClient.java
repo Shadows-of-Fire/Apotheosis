@@ -12,6 +12,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector2i;
 import org.joml.Vector2ic;
 
+import com.google.common.reflect.TypeToken;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.datafixers.util.Either;
@@ -63,10 +64,14 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ModelRenderProperties;
@@ -85,6 +90,8 @@ import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -103,6 +110,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -114,6 +122,7 @@ import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneMod
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.client.pipeline.PipelineModifier;
 import net.neoforged.neoforge.client.pipeline.RegisterPipelineModifiersEvent;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.AttributeTooltipContext;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
@@ -160,6 +169,27 @@ public class AdventureModuleClient {
         NeoForge.EVENT_BUS.register(AdventureKeys.class);
         NeoForge.EVENT_BUS.register(RadialProgressTracker.class);
         TierAugmentModifierSource.bootstrap();
+    }
+
+    @SubscribeEvent
+    public static void addLayers(EntityRenderersEvent.AddLayers e) {
+        // Placebo only adds its wing layer to the player renderers, so every other living renderer gets ours.
+        for (EntityType<?> type : e.getEntityTypes()) {
+            EntityRenderer<?, ?> renderer = e.getRenderer(type);
+            if (renderer instanceof LivingEntityRenderer<?, ?, ?> living) {
+                addWingLayer(living);
+            }
+        }
+    }
+
+    private static <S extends LivingEntityRenderState, M extends EntityModel<? super S>> void addWingLayer(LivingEntityRenderer<?, S, M> renderer) {
+        renderer.addLayer(new BossWingLayer<>(renderer));
+    }
+
+    @SubscribeEvent
+    public static void renderStateModifiers(RegisterRenderStateModifiersEvent e) {
+        // The wing layer has no access to the entity, so the wings are picked while the render state is extracted.
+        e.registerEntityModifier(new TypeToken<LivingEntityRenderer<LivingEntity, LivingEntityRenderState, ?>>(){}, BossWingLayer::extract);
     }
 
     @SubscribeEvent
