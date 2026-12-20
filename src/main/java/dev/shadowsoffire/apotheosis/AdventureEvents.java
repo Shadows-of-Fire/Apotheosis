@@ -175,12 +175,12 @@ public class AdventureEvents {
         DamageSource src = e.getSource();
         LivingEntity ent = e.getEntity();
 
+        float amount = e.getAmount();
         if (ent.hasData(Apoth.Attachments.DAMAGE_REDUCTIONS)) {
             DamageReductions reductions = ent.getData(Apoth.Attachments.DAMAGE_REDUCTIONS);
-            e.setAmount(reductions.applyReductions(src, e.getAmount()));
+            amount = reductions.applyReductions(src, amount);
         }
 
-        float amount = e.getAmount();
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack s = ent.getItemBySlot(slot);
             amount = SocketHelper.getGems(s).onHurt(src, ent, amount);
@@ -190,7 +190,9 @@ public class AdventureEvents {
                 amount = inst.onHurt(src, ent, amount);
             }
         }
-        e.setAmount(amount);
+
+        // We can't leak negative damage
+        e.setAmount(Math.max(0, amount));
     }
 
     @SubscribeEvent
