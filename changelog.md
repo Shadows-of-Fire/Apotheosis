@@ -1,3 +1,16 @@
+## 9.2.0
+* Twilight Forest support has been re-added since TF is available for 26.1.2.
+* Fixed a crash caused by damage calculations going negative in some cases.
+* Fixed deep dungeon placement spamming warning messages in dimensions with min y = 0.
+* Fixed an issue that would cause all action bar messages to have their lifespan extended.
+* Fixed a data loss issue with the salvaging table's output inventory.
+* Fixed all spawner upgrade runes using the uncommon rarity.
+* Tenwoc: Updated Ukrainian translation.
+* mc-kaishixiaxue: Updated Chinese translation.
+* t0piy: Updated Brazilian translation.
+* okazako: Updated Japanese translation.
+* PedroFlores199: Updated Spanish translation.
+
 ## 9.1.0
 * Ported forward all changes from Apotheosis 8.8.0 through 8.9.0 (1.21). Merged changelog below.
 * Apotheosis can now be run without Apothic Enchanting and/or Apothic Spawners, returning the behavior of disabling them via config from 1.20.
