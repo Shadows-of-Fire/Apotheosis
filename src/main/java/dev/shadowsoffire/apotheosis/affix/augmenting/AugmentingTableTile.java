@@ -106,15 +106,15 @@ public class AugmentingTableTile extends BlockEntity implements TickingBlockEnti
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        if (this.level == null) {
-            return;
-        }
-        for (int i = 0; i < this.inv.size(); i++) {
-            ItemResource res = this.inv.getResource(i);
-            int amount = this.inv.getAmountAsInt(i);
-            if (!res.isEmpty() && amount > 0) {
-                Block.popResource(this.level, pos, res.toStack(amount));
+        if (this.level != null) {
+            for (int i = 0; i < this.inv.size(); i++) {
+                ItemResource res = this.inv.getResource(i);
+                int amount = this.inv.getAmountAsInt(i);
+                if (!res.isEmpty() && amount > 0) {
+                    Block.popResource(this.level, pos, res.toStack(amount));
+                }
             }
+            this.clearContent();
         }
     }
 
