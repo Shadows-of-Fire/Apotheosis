@@ -40,6 +40,7 @@ import dev.shadowsoffire.apotheosis.gen.BossDungeonFeature;
 import dev.shadowsoffire.apotheosis.gen.BossDungeonFeature2;
 import dev.shadowsoffire.apotheosis.gen.ItemFrameGemsProcessor;
 import dev.shadowsoffire.apotheosis.gen.RogueSpawnerFeature;
+import dev.shadowsoffire.apotheosis.gen.UniformHeightPlacement;
 import dev.shadowsoffire.apotheosis.item.BossSummonerItem;
 import dev.shadowsoffire.apotheosis.item.GlowyItem;
 import dev.shadowsoffire.apotheosis.item.PotionCharmItem;
@@ -153,6 +154,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.bus.api.IEventBus;
@@ -455,6 +457,7 @@ public class Apoth {
         public static final Holder<Feature<?>> BOSS_DUNGEON_2 = R.feature("boss_dungeon_2", BossDungeonFeature2::new);
         public static final Holder<Feature<?>> ROGUE_SPAWNER = R.feature("rogue_spawner", RogueSpawnerFeature::new);
         public static final StructureProcessorType<ItemFrameGemsProcessor> ITEM_FRAME_GEMS = R.structureProcessor("item_frame_gems", ItemFrameGemsProcessor.CODEC);
+        public static final PlacementModifierType<UniformHeightPlacement> UNIFORM_HEIGHT = R.custom("uniform_height", Registries.PLACEMENT_MODIFIER_TYPE, UniformHeightPlacement.TYPE);
 
         private static void bootstrap() {}
 

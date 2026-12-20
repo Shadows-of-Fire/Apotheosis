@@ -8,15 +8,12 @@
             "type": "minecraft:in_square"
         },
         {
-            "type": "minecraft:height_range",
-            "height": {
-                "type": "minecraft:uniform",
-                "max_inclusive": {
-                    "absolute": -1
-                },
-                "min_inclusive": {
-                    "above_bottom": 6
-                }
+            "type": "apotheosis:uniform_height",
+            "max_inclusive": {
+                "absolute": -1
+            },
+            "min_inclusive": {
+                "above_bottom": 6
             }
         },
         {
