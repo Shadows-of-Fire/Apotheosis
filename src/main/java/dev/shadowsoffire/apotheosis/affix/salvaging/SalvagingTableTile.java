@@ -25,7 +25,12 @@ public class SalvagingTableTile extends BlockEntity implements Clearable {
     /**
      * "Real" output inventory, as reflected in the container menu.
      */
-    protected final InternalItemHandler output = new InternalItemHandler(6);
+    protected final InternalItemHandler output = new InternalItemHandler(6){
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            SalvagingTableTile.this.setChanged();
+        }
+    };
     protected final ResourceHandler<ItemResource> itemHandler = new SalvagingItemHandler();
 
     public ResourceHandler<ItemResource> getItemHandler() {
