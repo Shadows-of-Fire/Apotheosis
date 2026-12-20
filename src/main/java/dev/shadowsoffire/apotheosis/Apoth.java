@@ -424,7 +424,7 @@ public class Apoth {
         }
 
         private static DynamicHolder<LootRarity> rarity(String path) {
-            return RarityRegistry.INSTANCE.holder(Apotheosis.loc("uncommon"));
+            return RarityRegistry.INSTANCE.holder(Apotheosis.loc(path));
         }
 
         private static void bootstrap() {}
