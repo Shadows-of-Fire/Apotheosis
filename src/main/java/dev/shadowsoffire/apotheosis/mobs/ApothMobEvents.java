@@ -68,6 +68,7 @@ public class ApothMobEvents {
 
     public static final String APOTH_MINIBOSS = "apoth.miniboss";
     public static final String APOTH_MINIBOSS_PLAYER = APOTH_MINIBOSS + ".player";
+    public static final String BOSS_SPAWN_KEY = "info.apotheosis.boss_spawn";
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void finalizeMobSpawns(FinalizeSpawnEvent e) {
@@ -181,7 +182,7 @@ public class ApothMobEvents {
         else {
             sLevel.players().forEach(p -> {
                 if (isWithinAnnounceRange(p, invader)) {
-                    p.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable("info.apotheosis.boss_spawn", name, (int) invader.getX(), (int) invader.getY())));
+                    p.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable(BOSS_SPAWN_KEY, name, (int) invader.getX(), (int) invader.getY())));
                     PacketDistributor.sendToPlayer(p, new BossSpawnPayload(invader.blockPosition(), rarity));
                 }
             });
