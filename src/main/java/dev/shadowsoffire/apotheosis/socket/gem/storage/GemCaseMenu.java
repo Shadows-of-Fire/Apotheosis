@@ -105,7 +105,14 @@ public class GemCaseMenu extends BlockEntityMenu<GemCaseTile> implements IButton
         // Upgrade materials are persistent storage on the tile, so the slots are backed by the tile's handler.
         // Change notifications are driven by the handler's onContentsChanged, which calls back into onChanged.
         for (int i = 0; i < GemCaseTile.UPGRADE_MAT_SLOTS; i++) {
-            this.addSlot(new FilteredSlot(this.tile.getUpgradeMaterials(), i, -45 + 18 * (i % 2), 37 + 18 * (i / 2), this::isValidUpgradeMaterial));
+            this.addSlot(new FilteredSlot(this.tile.getUpgradeMaterials(), i, -45 + 18 * (i % 2), 37 + 18 * (i / 2), this::isValidUpgradeMaterial){
+                @Override
+                public void setChanged() {
+                    // Account for mutable stack changes
+                    GemCaseMenu.this.tile.setChanged();
+                    GemCaseMenu.this.onChanged();
+                }
+            });
         }
 
         this.addPlayerSlots(inv, 8, 148);

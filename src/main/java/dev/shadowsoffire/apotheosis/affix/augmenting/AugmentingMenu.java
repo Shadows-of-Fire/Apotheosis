@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.random.WeightedEntry;
 import net.minecraft.util.random.WeightedEntry.Wrapper;
 import net.minecraft.util.random.WeightedRandom;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -69,6 +70,12 @@ public class AugmentingMenu extends BlockEntityMenu<AugmentingTableTile> {
     public void removed(Player pPlayer) {
         super.removed(pPlayer);
         this.clearContainer(pPlayer, this.itemInv);
+    }
+
+    @Override
+    public void slotsChanged(Container container) {
+        super.slotsChanged(container);
+        this.tile.setChanged();
     }
 
     @Override
