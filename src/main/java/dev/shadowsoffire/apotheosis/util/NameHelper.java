@@ -229,7 +229,8 @@ public class NameHelper {
      * @return The name of the item, without the owning prefix of the boss's name.
      */
     public static Component setItemName(RandomSource random, ItemStack stack) {
-        MutableComponent name = (MutableComponent) stack.getItem().getName(stack);
+        // The item's name is the shared instance from its default components, and must be copied before it is styled.
+        MutableComponent name = stack.getItem().getName(stack).copy();
         String baseName = name.getString();
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
 
