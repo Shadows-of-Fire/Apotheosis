@@ -1,3 +1,15 @@
+## 8.9.1
+* Fixed deep dungeon placement spamming warning messages in dimensions with min y = 0.
+* Fixed damage calculations going negative in some cases.
+* Fixed an issue that would cause all action bar messages to have their lifespan extended.
+* Fixed some data loss issues with the gem case / augmenting table / salvaging table.
+  * Specifically relating to shift-clicking in partial stacks when the same item was already in the inventory.
+* Tenwoc: Updated Ukranian translation.
+* mc-kaishixiaxue: Updated Chinese translation.
+* t0piy: Updated Brazilian translation.
+* okazako: Updated Japanese translation.
+* PedroFlores199: Updated Spanish translation.
+
 ## 8.9.0
 * Fixed a crash with the Gateway of Apothic Invaders.
 * Added JEI display for stoneforming-type affixes.
