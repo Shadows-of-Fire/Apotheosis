@@ -1,10 +1,10 @@
 package dev.shadowsoffire.apotheosis.compat.twilight;
 
-// TODO(26.1): Restore Twilight Forest compat once a 26.1 build of twilightforest is published.
-/*
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -28,6 +28,7 @@ import net.minecraft.util.StringUtil;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
@@ -51,13 +52,19 @@ public class TreasureGoblinBonus extends GemBonus {
     }
 
     @Override
-    public void doPostAttack(GemInstance inst, LivingEntity user, Entity target) {
+    public void doPostAttack(GemInstance inst, LivingEntity user, @Nullable Entity target) {
+        if (target == null) {
+            return;
+        }
         Data d = this.values.get(inst.purity());
         if (AbilityCooldowns.isOnCooldown(user, makeUniqueId(inst), d.cooldown)) {
             return;
         }
         if (user.getRandom().nextFloat() <= d.chance) {
-            Redcap goblin = AdventureTwilightCompat.REDCAP.get().create(user.level());
+            Redcap goblin = AdventureTwilightCompat.REDCAP.get().create(user.level(), EntitySpawnReason.MOB_SUMMONED);
+            if (goblin == null) {
+                return;
+            }
             goblin.setData(Attachments.BONUS_LOOT_TABLES, new BonusLootTables(List.of(Apoth.LootTables.TREASURE_GOBLIN)));
             goblin.getPersistentData().putBoolean("apoth.treasure_goblin", true);
             goblin.setCustomName(Component.translatable("name.apotheosis.treasure_goblin").withStyle(s -> s.withColor(GradientColor.RAINBOW)));
@@ -131,4 +138,3 @@ public class TreasureGoblinBonus extends GemBonus {
     }
 
 }
-*/

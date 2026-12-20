@@ -1,0 +1,23 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "twilightforest"
+        }
+    ],
+    "stack": {
+        "id": "twilightforest:steeleaf_axe"
+    },
+    "weights": {
+        "frontier": {
+            "quality": 1.0,
+            "weight": 25
+        },
+        "ascent": {
+            "weight": 10
+        },
+        "summit": {
+            "weight": 10
+        }
+    }
+}

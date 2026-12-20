@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "twilightforest"
+        }
+    ],
+    "stack": {
+        "id": "twilightforest:triple_bow"
+    },
+    "weights": {
+        "summit": {
+            "quality": 1.0,
+            "weight": 7
+        },
+        "pinnacle": {
+            "quality": 1.0,
+            "weight": 7
+        }
+    }
+}

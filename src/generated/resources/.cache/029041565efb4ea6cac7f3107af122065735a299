@@ -1,4 +1,4 @@
-// 26.1.2	2026-10-02T17:09:22.92285017	Gems
+// 26.1.2	2026-12-20T15:23:45.82303079	Gems
 64a2057be916641acda09e0cebd1c20bc2e399d4 data/apotheosis/apotheosis/gems/core/ballast.json
 6a0484ad174806157ef1b70384f6ec67639b90a8 data/apotheosis/apotheosis/gems/core/brawlers.json
 698dd2293f9f634a670e3fa59e8d821a3139f46a data/apotheosis/apotheosis/gems/core/breach.json
@@ -20,3 +20,5 @@ c91ba89391b12af791baf90acc7658fec1e154e4 data/apotheosis/apotheosis/gems/the_end
 57fdaf8bd093da3439deb8db367b52b836fa80e6 data/apotheosis/apotheosis/gems/the_nether/blood_lord.json
 5e4b832d40f4adb5e72203f9513cad26e2c53d57 data/apotheosis/apotheosis/gems/the_nether/inferno.json
 0ba51c69e86c0872a4f73344132e60c52b0f70cb data/apotheosis/apotheosis/gems/the_nether/molten_breach.json
+f3e71f8289bf4706c25e4297e0019a7978f0a985 data/apotheosis/apotheosis/gems/twilight/forest.json
+088ec04f9fdcd8d816c1244e46bbf660f5039ade data/apotheosis/apotheosis/gems/twilight/queen.json

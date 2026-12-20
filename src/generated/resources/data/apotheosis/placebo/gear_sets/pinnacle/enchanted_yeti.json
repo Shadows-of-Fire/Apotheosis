@@ -1,0 +1,328 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "twilightforest"
+        }
+    ],
+    "boots": [
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:protection": 10
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_boots"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:feather_falling": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_boots"
+            },
+            "weight": 4
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:thorns": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_boots"
+            },
+            "weight": 2
+        }
+    ],
+    "chestplates": [
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:protection": 10
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_chestplate"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:thorns": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_chestplate"
+            },
+            "weight": 3
+        }
+    ],
+    "helmets": [
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:protection": 10
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_helmet"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:respiration": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_helmet"
+            },
+            "weight": 3
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:thorns": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_helmet"
+            },
+            "weight": 2
+        }
+    ],
+    "leggings": [
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:protection": 10
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_leggings"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:thorns": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:yeti_leggings"
+            },
+            "weight": 3
+        }
+    ],
+    "mainhands": [
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:sharpness": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_sword"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:looting": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_sword"
+            },
+            "weight": 5
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:sharpness": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_axe"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:efficiency": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_axe"
+            },
+            "weight": 3
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:fortune": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_pickaxe"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:efficiency": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_pickaxe"
+            },
+            "weight": 5
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:unbreaking": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_pickaxe"
+            },
+            "weight": 3
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:fortune": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_shovel"
+            },
+            "weight": 10
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:efficiency": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_shovel"
+            },
+            "weight": 5
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:unbreaking": 15
+                    }
+                },
+                "count": 1,
+                "id": "minecraft:netherite_shovel"
+            },
+            "weight": 3
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:sharpness": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:giant_sword"
+            },
+            "weight": 4
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:sharpness": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:glass_sword"
+            },
+            "weight": 2
+        },
+        {
+            "stack": {
+                "components": {
+                    "apotheosis:durability_bonus": 0.8,
+                    "minecraft:enchantments": {
+                        "minecraft:fortune": 15
+                    }
+                },
+                "count": 1,
+                "id": "twilightforest:giant_pickaxe"
+            },
+            "weight": 4
+        }
+    ],
+    "offhands": [
+        {
+            "stack": {
+                "count": 1,
+                "id": "twilightforest:knightmetal_shield"
+            },
+            "weight": 10
+        }
+    ],
+    "quality": 5.0,
+    "weight": 35
+}

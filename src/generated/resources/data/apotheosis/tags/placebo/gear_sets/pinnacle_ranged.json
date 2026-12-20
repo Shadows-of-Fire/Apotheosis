@@ -4,6 +4,10 @@
         {
             "id": "apotheosis:pinnacle/ranged/apothic/enchanted_netherite",
             "required": false
+        },
+        {
+            "id": "apotheosis:pinnacle/ranged/enchanted_yeti",
+            "required": false
         }
     ]
 }

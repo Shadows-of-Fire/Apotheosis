@@ -3,6 +3,14 @@
         "apotheosis:summit/ranged/enchanted_iron",
         "apotheosis:summit/ranged/diamond",
         "apotheosis:summit/ranged/enchanted_diamond",
-        "apotheosis:summit/ranged/netherite"
+        "apotheosis:summit/ranged/netherite",
+        {
+            "id": "apotheosis:summit/ranged/twilight/enchanted_arctic",
+            "required": false
+        },
+        {
+            "id": "apotheosis:summit/ranged/twilight/enchanted_fiery",
+            "required": false
+        }
     ]
 }

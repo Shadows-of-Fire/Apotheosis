@@ -2,6 +2,18 @@
     "values": [
         "apotheosis:frontier/chain",
         "apotheosis:frontier/iron",
-        "apotheosis:frontier/diamond"
+        "apotheosis:frontier/diamond",
+        {
+            "id": "apotheosis:frontier/twilight/ironwood",
+            "required": false
+        },
+        {
+            "id": "apotheosis:frontier/twilight/steeleaf",
+            "required": false
+        },
+        {
+            "id": "apotheosis:frontier/twilight/knightmetal",
+            "required": false
+        }
     ]
 }

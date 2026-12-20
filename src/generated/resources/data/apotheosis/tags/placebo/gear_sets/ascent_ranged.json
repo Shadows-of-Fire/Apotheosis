@@ -2,6 +2,14 @@
     "values": [
         "apotheosis:ascent/ranged/enchanted_gold",
         "apotheosis:ascent/ranged/iron",
-        "apotheosis:ascent/ranged/diamond"
+        "apotheosis:ascent/ranged/diamond",
+        {
+            "id": "apotheosis:ascent/ranged/twilight/arctic",
+            "required": false
+        },
+        {
+            "id": "apotheosis:ascent/ranged/twilight/fiery",
+            "required": false
+        }
     ]
 }

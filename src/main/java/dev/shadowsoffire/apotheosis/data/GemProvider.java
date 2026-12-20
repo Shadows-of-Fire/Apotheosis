@@ -10,9 +10,9 @@ import dev.shadowsoffire.apotheosis.Apotheosis;
 import dev.shadowsoffire.apotheosis.affix.effect.DamageReductionAffix.DamageType;
 import dev.shadowsoffire.apotheosis.affix.effect.MobEffectAffix.Target;
 import dev.shadowsoffire.apotheosis.compat.enchanting.ApothicEnchantingCompat;
-// import dev.shadowsoffire.apotheosis.compat.twilight.FortificationBonus; // Disabled: Twilight Forest has no 26.1 build yet
-// import dev.shadowsoffire.apotheosis.compat.twilight.OreMagnetBonus; // Disabled: Twilight Forest has no 26.1 build yet
-// import dev.shadowsoffire.apotheosis.compat.twilight.TreasureGoblinBonus; // Disabled: Twilight Forest has no 26.1 build yet
+import dev.shadowsoffire.apotheosis.compat.twilight.FortificationBonus;
+import dev.shadowsoffire.apotheosis.compat.twilight.OreMagnetBonus;
+import dev.shadowsoffire.apotheosis.compat.twilight.TreasureGoblinBonus;
 import dev.shadowsoffire.apotheosis.loot.conditions.MatchesBlockCondition;
 import dev.shadowsoffire.apotheosis.socket.gem.Gem;
 import dev.shadowsoffire.apotheosis.socket.gem.GemClass;
@@ -29,6 +29,7 @@ import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.AllStatsBonus;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.AntiGravityArrowBonus;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.BloodyArrowBonus;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.DropTransformBonus;
+import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.FrozenDropsBonus;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.LeechBlockBonus;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.MageSlayerBonus;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.OmneticBonus;
@@ -863,8 +864,6 @@ public class GemProvider extends DynamicRegistryProvider<Gem> {
                 .value(Purity.FLAWLESS, 300, 0, 400)
                 .value(Purity.PERFECT, 300, 1, 400)));
 
-        // TODO(26.1): Restore Twilight Forest gem entries once twilightforest ships a 26.1 build.
-        /*
         addConditionally("twilightforest", "twilight/queen", TieredWeights.forTiersAbove(WorldTier.SUMMIT, 50, 2F), c -> c
             .unique()
             .minPurity(Purity.FLAWED)
@@ -946,7 +945,6 @@ public class GemProvider extends DynamicRegistryProvider<Gem> {
                     .value(Purity.NORMAL, -0.125F)
                     .value(Purity.FLAWLESS, -0.225F)
                     .value(Purity.PERFECT, -0.20F))));
-        */
     }
 
     private void addGem(String name, UnaryOperator<Gem.Builder> config) {

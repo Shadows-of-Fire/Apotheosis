@@ -1,6 +1,14 @@
 {
     "values": [
         "apotheosis:frontier/ranged/chain",
-        "apotheosis:frontier/ranged/iron"
+        "apotheosis:frontier/ranged/iron",
+        {
+            "id": "apotheosis:frontier/ranged/twilight/ironwood",
+            "required": false
+        },
+        {
+            "id": "apotheosis:frontier/ranged/twilight/steeleaf",
+            "required": false
+        }
     ]
 }

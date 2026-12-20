@@ -1,0 +1,61 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "twilightforest"
+        }
+    ],
+    "boots": [
+        {
+            "stack": {
+                "count": 1,
+                "id": "twilightforest:steeleaf_boots"
+            },
+            "weight": 10
+        }
+    ],
+    "chestplates": [
+        {
+            "stack": {
+                "count": 1,
+                "id": "twilightforest:steeleaf_chestplate"
+            },
+            "weight": 10
+        }
+    ],
+    "helmets": [
+        {
+            "stack": {
+                "count": 1,
+                "id": "twilightforest:steeleaf_helmet"
+            },
+            "weight": 10
+        }
+    ],
+    "leggings": [
+        {
+            "stack": {
+                "count": 1,
+                "id": "twilightforest:steeleaf_leggings"
+            },
+            "weight": 10
+        }
+    ],
+    "mainhands": [
+        {
+            "stack": {
+                "count": 1,
+                "id": "minecraft:bow"
+            },
+            "weight": 16
+        },
+        {
+            "stack": {
+                "count": 1,
+                "id": "minecraft:crossbow"
+            },
+            "weight": 4
+        }
+    ],
+    "weight": 35
+}

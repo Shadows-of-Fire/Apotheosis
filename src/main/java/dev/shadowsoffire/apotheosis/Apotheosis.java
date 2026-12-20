@@ -12,7 +12,7 @@ import dev.shadowsoffire.apotheosis.compat.curios.CuriosCompat;
 import dev.shadowsoffire.apotheosis.compat.enchanting.ApothicEnchantingCompat;
 import dev.shadowsoffire.apotheosis.compat.gateways.GatewaysCompat;
 import dev.shadowsoffire.apotheosis.compat.spawners.ApothicSpawnersCompat;
-// import dev.shadowsoffire.apotheosis.compat.twilight.AdventureTwilightCompat; // Disabled: Twilight Forest has no 26.1 build yet
+import dev.shadowsoffire.apotheosis.compat.twilight.AdventureTwilightCompat;
 import dev.shadowsoffire.apotheosis.data.AffixLootEntryProvider;
 import dev.shadowsoffire.apotheosis.data.AffixProvider;
 import dev.shadowsoffire.apotheosis.data.ApothAdvancementProvider;
@@ -36,9 +36,9 @@ import dev.shadowsoffire.apotheosis.data.SongProvider;
 import dev.shadowsoffire.apotheosis.data.TierAugmentProvider;
 import dev.shadowsoffire.apotheosis.data.WandererTradesProvider;
 import dev.shadowsoffire.apotheosis.data.gateways.ApothGateProvider;
-// import dev.shadowsoffire.apotheosis.data.twilight.TwilightAffixLootProvider; // Disabled: Twilight Forest has no 26.1 build yet
-// import dev.shadowsoffire.apotheosis.data.twilight.TwilightGearSetProvider; // Disabled: Twilight Forest has no 26.1 build yet
-// import dev.shadowsoffire.apotheosis.data.twilight.TwilightInvaderProvider; // Disabled: Twilight Forest has no 26.1 build yet
+import dev.shadowsoffire.apotheosis.data.twilight.TwilightAffixLootProvider;
+import dev.shadowsoffire.apotheosis.data.twilight.TwilightGearSetProvider;
+import dev.shadowsoffire.apotheosis.data.twilight.TwilightInvaderProvider;
 import dev.shadowsoffire.apotheosis.loot.AffixLootRegistry;
 import dev.shadowsoffire.apotheosis.loot.LootRule;
 import dev.shadowsoffire.apotheosis.loot.RarityOverrideRegistry;
@@ -118,9 +118,8 @@ public class Apotheosis {
             GatewaysCompat.register(bus);
         }
 
-        // TODO(26.1): Restore Twilight/Patchouli/Curios compat once their 26.1 builds ship.
         if (ModList.get().isLoaded("twilightforest")) {
-            // AdventureTwilightCompat.register();
+            AdventureTwilightCompat.register();
         }
 
         if (ModList.get().isLoaded("patchouli")) {
@@ -216,6 +215,7 @@ public class Apotheosis {
             .provider(GemProvider::new)
             .provider(GLMProvider::new)
             .provider(GearSetProvider::new)
+            .provider(TwilightGearSetProvider::new)
             .provider(GearSetTagsProvider::new)
             .provider(PurityWeightsProvider::new)
             .provider(InvaderProvider::new)
@@ -223,9 +223,8 @@ public class Apotheosis {
             .provider(ApothAdvancementProvider::create)
             .provider(TierAugmentProvider::new)
             .provider(RogueSpawnerProvider::new)
-            // .provider(TwilightAffixLootProvider::new) // Disabled: Twilight Forest has no 26.1 build yet
-            // .provider(TwilightGearSetProvider::new) // Disabled: Twilight Forest has no 26.1 build yet
-            // .provider(TwilightInvaderProvider::new) // Disabled: Twilight Forest has no 26.1 build yet
+            .provider(TwilightAffixLootProvider::new)
+            .provider(TwilightInvaderProvider::new)
             .provider(ApothDataMapProvider::new)
             .provider(AugmentationProvider::new)
             .provider(ApothGateProvider::new)

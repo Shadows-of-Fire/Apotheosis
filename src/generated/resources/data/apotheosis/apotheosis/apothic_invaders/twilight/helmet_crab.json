@@ -1,0 +1,99 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "twilightforest"
+        }
+    ],
+    "basic_data": {
+        "bonus_loot": [
+            "apotheosis:entity/boss_drops",
+            "apotheosis:entity/rare_boss_drops"
+        ],
+        "constraints": {
+            "dimensions": [
+                "twilightforest:twilight_forest"
+            ]
+        },
+        "name": "use_name_generation",
+        "valid_gear_sets": {
+            "haven": "#apotheosis:haven_melee",
+            "frontier": "#apotheosis:frontier_melee",
+            "ascent": "#apotheosis:ascent_melee",
+            "summit": "#apotheosis:summit_melee",
+            "pinnacle": "#apotheosis:pinnacle_melee"
+        },
+        "weights": {
+            "pinnacle": {
+                "quality": 0.55,
+                "weight": 2
+            }
+        }
+    },
+    "entity": "twilightforest:helmet_crab",
+    "size": {
+        "height": 2.0,
+        "width": 2.0
+    },
+    "stats": {
+        "apotheosis:mythic": {
+            "attribute_modifiers": [
+                {
+                    "attribute": "minecraft:max_health",
+                    "operation": "add_value",
+                    "value": {
+                        "min": 100.0,
+                        "max": 140.0
+                    }
+                },
+                {
+                    "attribute": "minecraft:movement_speed",
+                    "operation": "add_multiplied_base",
+                    "value": {
+                        "min": 0.35,
+                        "max": 0.7
+                    }
+                },
+                {
+                    "attribute": "minecraft:attack_damage",
+                    "operation": "add_multiplied_base",
+                    "value": {
+                        "min": 0.32,
+                        "max": 0.85
+                    }
+                },
+                {
+                    "attribute": "minecraft:knockback_resistance",
+                    "operation": "add_value",
+                    "value": 0.65
+                },
+                {
+                    "attribute": "minecraft:armor",
+                    "operation": "add_value",
+                    "value": 12.0
+                },
+                {
+                    "attribute": "minecraft:armor_toughness",
+                    "operation": "add_value",
+                    "value": 20.0
+                },
+                {
+                    "attribute": "minecraft:scale",
+                    "operation": "add_multiplied_total",
+                    "value": 1.85
+                }
+            ],
+            "effects": [
+                {
+                    "amplifier": 1.0,
+                    "effect": "minecraft:fire_resistance"
+                }
+            ],
+            "enchant_chance": 0.85,
+            "enchantment_levels": {
+                "primary": 60,
+                "secondary": 35
+            }
+        }
+    }
+}

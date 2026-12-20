@@ -8,6 +8,18 @@
         {
             "id": "apotheosis:pinnacle/spawners/enchanted_netherite",
             "required": false
+        },
+        {
+            "id": "apotheosis:pinnacle/enchanted_yeti",
+            "required": false
+        },
+        {
+            "id": "apotheosis:pinnacle/apothic/enchanted_yeti",
+            "required": false
+        },
+        {
+            "id": "apotheosis:pinnacle/spawners/enchanted_yeti",
+            "required": false
         }
     ]
 }

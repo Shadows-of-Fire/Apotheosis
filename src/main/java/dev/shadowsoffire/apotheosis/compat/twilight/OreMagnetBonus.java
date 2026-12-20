@@ -1,7 +1,5 @@
 package dev.shadowsoffire.apotheosis.compat.twilight;
 
-// TODO(26.1): Restore Twilight Forest compat once a 26.1 build of twilightforest is published.
-/*
 import java.util.Map;
 
 import com.mojang.serialization.Codec;
@@ -15,7 +13,6 @@ import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -51,7 +48,7 @@ public class OreMagnetBonus extends GemBonus {
         AdventureTwilightCompat.ORE_MAGNET.value().releaseUsing(inst.gemStack(), level, player, 0);
         player.stopUsingItem();
         int cost = this.values.get(inst.purity());
-        ctx.getItemInHand().hurtAndBreak(cost, player, LivingEntity.getSlotForHand(ctx.getHand()));
+        ctx.getItemInHand().hurtAndBreak(cost, player, ctx.getHand());
         return super.onItemUse(inst, ctx);
     }
 
@@ -71,4 +68,3 @@ public class OreMagnetBonus extends GemBonus {
     }
 
 }
-*/

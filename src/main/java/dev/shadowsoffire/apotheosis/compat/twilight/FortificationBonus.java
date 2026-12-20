@@ -1,7 +1,5 @@
 package dev.shadowsoffire.apotheosis.compat.twilight;
 
-// TODO(26.1): Restore Twilight Forest compat once a 26.1 build of twilightforest is published.
-/*
 import java.util.HashMap;
 import java.util.Map;
 
@@ -100,4 +98,3 @@ public class FortificationBonus extends GemBonus {
     }
 
 }
-*/
