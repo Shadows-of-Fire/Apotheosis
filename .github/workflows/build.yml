@@ -1,0 +1,76 @@
+name: Build Apotheosis 1.12.2
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get mod sources
+        uses: actions/checkout@v7
+        with:
+          path: mod
+
+      - name: Get build template
+        uses: actions/checkout@v7
+        with:
+          repository: CleanroomMC/ForgeDevEnv
+          ref: 396d6293a527d40cf3d98c45abdf06a1ee90c57b
+          path: Apotheosis
+
+      - name: Install Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: |
+            8
+            21
+
+      - name: Prepare project
+        working-directory: Apotheosis
+        run: |
+          rm -rf src
+          cp -r ../mod/src ../mod/libs .
+          mv src/main/resources/META-INF/apotheosis_at.cfg src/main/resources/
+          sed -i 's/${version}/${mod_version}/; s/${mcversion}/1.12.2/' src/main/resources/mcmod.info
+
+          prop() { sed -i "s|^$1 *=.*|$1 = $2|" gradle.properties; }
+          prop mod_version 1.12.2-port-1
+          prop root_package shadows
+          prop mod_id apotheosis
+          prop mod_name Apotheosis
+          prop generate_sources_jar false
+          prop enable_junit_testing false
+          prop use_tags false
+          prop use_access_transformer true
+          prop access_transformer_locations apotheosis_at.cfg
+          prop is_coremod true
+          prop coremod_plugin_class_name shadows.ApotheosisCore
+
+          cat >> gradle/scripts/extra.gradle << 'EOF'
+
+          repositories { mavenCentral() }
+          dependencies {
+              implementation fileTree(dir: 'libs', include: '*.jar')
+              compileOnly 'com.udojava:EvalEx:2.7'
+              compileOnly rfg.deobf('curse.maven:jei-238222:3043174')
+              compileOnly rfg.deobf('curse.maven:hwyla-253449:2568751')
+              compileOnly rfg.deobf('curse.maven:crafttweaker-239197:3294372')
+              compileOnly rfg.deobf('curse.maven:inspirations-284007:2687380')
+              compileOnly rfg.deobf('curse.maven:mantle-74924:2713386')
+          }
+          EOF
+
+      - name: Build
+        working-directory: Apotheosis
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
+
+      - name: Save jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: apotheosis-jar
+          path: |
+            Apotheosis/build/libs/*.jar
+            !Apotheosis/build/libs/*-dev.jar
+          if-no-files-found: error
